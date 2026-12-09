@@ -1,0 +1,14 @@
+{
+  "heading": "Selected work",
+  "label": "Tap a category to see the photos full size.",
+  "taglines": [
+    {"category": "Events", "tagline": "Galas, celebrations, community"},
+    {"category": "Portraits", "tagline": "Natural light and studio"},
+    {"category": "Family", "tagline": "Families, couples, pets welcome"},
+    {"category": "Business", "tagline": "Brands, teams, promo"},
+    {"category": "Sports", "tagline": "Action and training"},
+    {"category": "Kids", "tagline": "Relaxed sessions"},
+    {"category": "Video", "tagline": "4K films, Reels, highlights"},
+    {"category": "Other", "tagline": "Everything else"}
+  ]
+}

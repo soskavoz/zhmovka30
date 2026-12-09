@@ -1,0 +1,45 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Old service pages from the previous site -> new one-page site (keeps old links alive; weddings removed)
+[[redirects]]
+  from = "/wedding-photography-videography/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/wedding-photography-videography"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/event-photography-videography"
+  to = "/#work"
+  status = 301
+[[redirects]]
+  from = "/portrait-photography"
+  to = "/#work"
+  status = 301
+[[redirects]]
+  from = "/family-photography"
+  to = "/#work"
+  status = 301
+[[redirects]]
+  from = "/commercial-photography-videography"
+  to = "/#work"
+  status = 301
+[[redirects]]
+  from = "/social-media-content-creation"
+  to = "/#work"
+  status = 301
+
+[[headers]]
+  for = "/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

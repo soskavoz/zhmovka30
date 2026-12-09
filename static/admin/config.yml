@@ -1,0 +1,176 @@
+# Sveltia CMS configuration for Zhmovka Studio.
+# BEFORE DEPLOYING: change `repo` below to your GitHub "username/repository".
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPOSITORY
+  branch: main
+
+local_backend: true        # lets you edit locally in Chrome/Edge via the "Work with Local Repository" button
+site_url: https://zhmovkastudio.com
+display_url: https://zhmovkastudio.com
+logo_url: /admin/logo.svg
+
+media_folder: static/uploads
+public_folder: /uploads
+
+collections:
+  # ---------- PORTFOLIO ----------
+  - name: projects
+    label: Portfolio projects
+    label_singular: Project
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{category}}"
+    sortable_fields: [order, title, category, featured]
+    view_filters:
+      - { label: Featured on homepage, field: featured, pattern: true }
+    view_groups:
+      - { label: Category, field: category }
+    fields:
+      - { name: title, label: Project title, widget: string }
+      - name: category
+        label: Category
+        widget: select
+        options: [Events, Portraits, Family, Business, Sports, Kids, Video, Other]
+        default: Other
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: cover, label: Cover image, widget: image, required: false, hint: "Shown first and on the homepage when featured." }
+      - { name: gallery, label: Gallery images, widget: list, required: false, summary: "{{fields.image}}", field: { name: image, label: Image, widget: image }, hint: "Add as many photos as you like. Drag to reorder." }
+      - { name: video, label: Video file (optional), widget: file, required: false, hint: "Short MP4, ideally under 20 MB. Larger files slow down the Git repository." }
+      - { name: featured, label: Show on homepage, widget: boolean, default: false }
+      - { name: order, label: Order (lower number shows first), widget: number, value_type: int, default: 100, min: 0 }
+
+  # ---------- SITE CONTENT ----------
+  - name: site
+    label: Site content
+    files:
+      - name: home
+        label: Homepage
+        file: content/home.json
+        format: json
+        fields:
+          - { name: hero_image, label: Hero image, widget: image, required: false }
+          - { name: hero_video, label: Hero video (optional, short muted loop), widget: file, required: false }
+          - { name: wordmark_line_1, label: Big title, line 1, widget: string }
+          - { name: wordmark_line_2, label: Big title, line 2, widget: string }
+          - { name: tagline, label: Line under the title, widget: string }
+          - { name: headline, label: Headline, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - { name: cta_primary, label: Main button text, widget: string }
+          - { name: cta_secondary, label: Second button text, widget: string }
+          - { name: featured_heading, label: Featured work heading, widget: string }
+          - { name: lets_create_label, label: Intro section label, widget: string }
+          - { name: lets_create_heading, label: Intro section heading, widget: string }
+          - { name: lets_create_text, label: Intro section text, widget: text }
+          - { name: services_heading, label: Services heading, widget: string }
+          - name: services
+            label: Services
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Service, widget: string }
+              - { name: text, label: Description, widget: text }
+          - { name: process_heading, label: How it works heading, widget: string }
+          - name: steps
+            label: How it works steps
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: text, label: Description, widget: text }
+
+      - name: portfolio
+        label: Portfolio page text
+        file: content/portfolio.json
+        format: json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: label, label: Small text, widget: string }
+          - name: taglines
+            label: Category descriptions
+            widget: list
+            summary: "{{fields.category}}"
+            fields:
+              - { name: category, label: Category, widget: select, options: [Events, Portraits, Family, Business, Sports, Kids, Video, Other] }
+              - { name: tagline, label: Short description, widget: string }
+
+      - name: about
+        label: About me
+        file: content/about.json
+        format: json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: portrait, label: Profile photo, widget: image, required: false }
+          - { name: bio, label: Biography (blank line = new paragraph), widget: text }
+          - { name: equipment_heading, label: Equipment heading, widget: string }
+          - { name: equipment, label: Equipment, widget: list, field: { name: item, label: Item, widget: string } }
+          - { name: cta_label, label: Button text, widget: string }
+
+      - name: pricing
+        label: Pricing
+        file: content/pricing.json
+        format: json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: note, label: Note under heading, widget: text, required: false }
+          - { name: empty_price_text, label: Text shown when a price is empty, widget: string }
+          - name: packages
+            label: Services and packages (add, remove, drag to reorder)
+            widget: list
+            summary: "{{fields.name}} · {{fields.price}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: price, label: Price (for example "From $150"), widget: string, required: false }
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: includes, label: What is included, widget: list, required: false, field: { name: item, label: Item, widget: string } }
+
+      - name: contact
+        label: Contact and social links
+        file: content/contact.json
+        format: json
+        fields:
+          - { name: heading, label: Big heading, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - { name: email, label: Business email, widget: string, required: false }
+          - { name: instagram_handle, label: Instagram name (for example @name), widget: string }
+          - { name: instagram_url, label: Instagram link, widget: string }
+          - name: other_links
+            label: Other social links
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Name (for example TikTok), widget: string }
+              - { name: url, label: Link, widget: string }
+          - { name: location, label: Location text, widget: string }
+          - { name: shoot_types, label: Options in the "type of shoot" menu, widget: list, field: { name: type, label: Type, widget: string } }
+          - { name: button_label, label: Form button text, widget: string }
+          - { name: success_message, label: Message after sending, widget: text }
+
+      - name: seo
+        label: SEO (Google and link previews)
+        file: content/seo.json
+        format: json
+        fields:
+          - { name: title, label: Page title (about 60 characters), widget: string }
+          - { name: description, label: Meta description (about 155 characters), widget: text }
+          - { name: og_image, label: Link preview image (1200 x 630 works best), widget: image, required: false }
+
+      - name: settings
+        label: Footer and legal
+        file: content/site.json
+        format: json
+        fields:
+          - { name: name, label: Business name, widget: string }
+          - { name: owner, label: Owner name, widget: string }
+          - { name: url, label: Website address, widget: string }
+          - { name: city, label: City, widget: string }
+          - { name: region, label: Province code, widget: string }
+          - { name: location_line, label: Location line, widget: string }
+          - { name: footer_note, label: Footer text, widget: string }
+          - { name: privacy_text, label: Privacy policy (use "### " for headings), widget: text }
+          - { name: terms_text, label: Terms (use "### " for headings), widget: text }

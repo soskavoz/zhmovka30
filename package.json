@@ -1,0 +1,8 @@
+{
+  "name": "zhmovka-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zhmovka Studio website: static site generator + Sveltia CMS, deployable on Netlify.",
+  "scripts": { "build": "node build.js", "start": "node build.js && npx --yes serve dist" },
+  "engines": { "node": ">=18" }
+}

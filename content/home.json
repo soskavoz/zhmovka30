@@ -1,0 +1,29 @@
+{
+  "hero_image": "",
+  "hero_video": "",
+  "wordmark_line_1": "Zhmovka",
+  "wordmark_line_2": "Studio",
+  "tagline": "Photographer & videographer · Mississauga · GTA",
+  "headline": "Photos and films that feel like you.",
+  "intro": "Real moments and a relaxed day, shot in Mississauga and across the GTA.",
+  "cta_primary": "Inquire",
+  "cta_secondary": "View portfolio",
+  "lets_create_label": "Let’s create",
+  "lets_create_heading": "Photos and video built around you.",
+  "lets_create_text": "Every shoot starts with a conversation: who you are, where you want to be photographed and the feeling you want in the final images. I plan the details with you, keep the day relaxed, and edit everything myself.",
+  "featured_heading": "Recent work",
+  "services_heading": "What I shoot",
+  "services": [
+    {"title": "Events", "text": "Galas, celebrations, church and community events, photographed and filmed across Mississauga, Toronto and the GTA."},
+    {"title": "Portraits", "text": "Individual and couple sessions on location or with studio lights. Natural light, and direction so you look relaxed in front of the camera."},
+    {"title": "Family sessions", "text": "Relaxed shoots for families, couples and kids. Pets are welcome."},
+    {"title": "Business & video", "text": "Commercial photos and 4K video for brands: team portraits, products, workplaces, promo films and event highlights."},
+    {"title": "Social media content", "text": "A batch of photos and short videos for your business, including Reels, TikToks and behind-the-scenes clips you can post right away."}
+  ],
+  "process_heading": "How it works",
+  "steps": [
+    {"title": "Message me", "text": "Tell me the date, the place and what you need. I reply with availability and a quote."},
+    {"title": "We shoot", "text": "I plan the shots with you beforehand, so on the day you can just show up."},
+    {"title": "You get the edit", "text": "Colour-graded photos and video delivered through a private online gallery."}
+  ]
+}

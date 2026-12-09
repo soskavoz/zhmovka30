@@ -1,0 +1,11 @@
+{
+  "heading": "Pricing",
+  "note": "Final prices depend on the date, location and what you need. Message me for a quote.",
+  "empty_price_text": "Ask for a quote",
+  "packages": [
+    {"name": "Portrait sessions", "price": "", "description": "", "includes": []},
+    {"name": "Events", "price": "", "description": "", "includes": []},
+    {"name": "Business & commercial", "price": "", "description": "", "includes": []},
+    {"name": "Social media content", "price": "", "description": "", "includes": []}
+  ]
+}
